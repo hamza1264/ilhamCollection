@@ -57,6 +57,14 @@ login sessions at `/admin/users`. Admins can also manage the catalog at
 Google sign-in requires the OAuth credentials above. Existing customer
 passwords are no longer used to log in.
 
+To copy all collections from an existing database, keep the new database in
+`MONGODB_URI` and `MONGODB_DB_NAME`, then set `OLD_MONGODB_URI` and
+`OLD_MONGODB_DB_NAME` in a private `.env.local` file. Stop the application and
+run `npm run migrate:mongodb -- --confirm-replace`. The script stages and
+verifies the source data, backs up any existing target collections to a separate
+database on the target cluster, then replaces the target. It never deletes
+source data; keep the backup until the migrated site has been checked.
+
 Keep `.env.local` private and never commit database credentials, admin
 passwords, or session secrets.
 
