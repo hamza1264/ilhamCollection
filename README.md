@@ -24,8 +24,8 @@ The store uses MongoDB for its product catalog, accounts, and orders. Product
 catalog requests seed the existing six products the first time the collection
 is used. Checkout stores orders with server-verified prices and shipping;
 customers can track an order using its number and the checkout phone number.
-The existing login/register flow stores password hashes and uses an HTTP-only
-session cookie. Registered accounts are stored in the `users` collection;
+Customer sign-up and login use Google OAuth and an HTTP-only session cookie.
+Registered accounts are stored in the `users` collection;
 unexpired, non-logged-out sessions are stored separately in `login_sessions`.
 Admin accounts can review store activity at `/admin`, manage all orders at
 `/admin/orders`, view registered accounts at `/admin/customers`, and see active
@@ -44,17 +44,18 @@ login sessions at `/admin/users`. Admins can also manage the catalog at
    Customer registration does not grant admin access. Admins can open `/admin`
    to review store metrics and `/admin/orders` to search orders and update their
    statuses.
-6. For signup verification emails, use a Gmail account with 2-Step
-   Verification enabled. Create a Google App Password and set `SMTP_USER` to
-   that Gmail address and `SMTP_PASSWORD` to the App Password (without spaces).
-   Optionally set `EMAIL_FROM` to a display name and that same Gmail address.
-7. Set `APP_URL` to the public base URL of the site (for local development,
+6. Set `APP_URL` to the public base URL of the site (for local development,
    `http://localhost:3000`), then restart the Next.js development server.
+7. Create an OAuth 2.0 Web application in Google
+   Cloud Console. Add `${APP_URL}/api/auth/google/callback` as an authorized
+   redirect URI, then set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the
+   deployment environment. Customers can sign up and sign in with Google using
+   a verified email address. A matching existing customer account is linked to
+   that Google account, preserving its orders. Admins continue to use the
+   separate credentials configured in step 5.
 
-Customer sign-up sends a one-time email verification link that expires after
-24 hours. The account is created only after the link is opened, and unverified
-sign-ups cannot log in. Add the SMTP and `APP_URL` settings to the deployment
-environment before enabling registration. Gmail sending limits apply.
+Google sign-in requires the OAuth credentials above. Existing customer
+passwords are no longer used to log in.
 
 Keep `.env.local` private and never commit database credentials, admin
 passwords, or session secrets.

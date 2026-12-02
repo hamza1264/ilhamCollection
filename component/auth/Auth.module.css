@@ -262,23 +262,36 @@
   opacity: 0.7;
 }
 
-.switchMode {
-  margin: 22px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid #f1e9e6;
-  color: #666;
-  font-size: 13px;
-  text-align: center;
-}
-
-.switchMode button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #a83255;
+.googleButton {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #e5dcda;
+  border-radius: 9px;
+  background: #fff;
+  color: #333;
   cursor: pointer;
   font: inherit;
-  font-weight: 700;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.googleButton:hover:not(:disabled) {
+  border-color: #cfc4c1;
+  background: #fdfaf9;
+}
+
+.googleButton:focus-visible {
+  outline: 2px solid #a83255;
+  outline-offset: 2px;
+}
+
+.googleButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 @media (max-width: 480px) {

@@ -12,7 +12,6 @@ import {
   ClipboardList,
   House,
   MessageSquareText,
-  MailCheck,
   Package,
   PackageCheck,
   ShoppingBag,
@@ -73,13 +72,11 @@ export default function AdminDashboard({ name, email }) {
           customerData,
           productData,
           contactMessageData,
-          pendingVerificationData,
         ] = await Promise.all([
           getJson("/api/admin/orders"),
           getJson("/api/admin/customers"),
           getJson("/api/products?includeInactive=true"),
           getJson("/api/admin/contact-messages"),
-          getJson("/api/admin/pending-email-verifications"),
         ]);
         if (active) {
           setDashboardData({
@@ -88,8 +85,6 @@ export default function AdminDashboard({ name, email }) {
             activeUsers: customerData.loggedInUsers,
             products: productData.products,
             contactMessagesCount: contactMessageData.totalCount,
-            pendingEmailVerificationsCount:
-              pendingVerificationData.pendingEmailVerifications.length,
           });
         }
       } catch (requestError) {
@@ -122,8 +117,6 @@ export default function AdminDashboard({ name, email }) {
   const customers = dashboardData ? dashboardData.customers : EMPTY_ARRAY;
   const activeUsers = dashboardData ? dashboardData.activeUsers : EMPTY_ARRAY;
   const contactMessagesCount = dashboardData?.contactMessagesCount ?? 0;
-  const pendingEmailVerificationsCount =
-    dashboardData?.pendingEmailVerificationsCount ?? 0;
   const revenue = orders
     .filter((order) => order.status !== "cancelled")
     .reduce((total, order) => total + order.total, 0);
@@ -325,19 +318,6 @@ export default function AdminDashboard({ name, email }) {
               <strong>{isLoading ? "—" : contactMessagesCount}</strong>
             </div>
             <Link href="/admin/contact-messages" aria-label="View contact messages">
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </article>
-          <article className={styles.overviewPeopleCard}>
-            <span className={`${styles.overviewPeopleIcon} ${styles.ordersStat_amber}`}><MailCheck /></span>
-            <div>
-              <p>Pending verifications</p>
-              <strong>{isLoading ? "—" : pendingEmailVerificationsCount}</strong>
-            </div>
-            <Link
-              href="/admin/pending-verifications"
-              aria-label="View pending email verifications"
-            >
               <ArrowRight aria-hidden="true" />
             </Link>
           </article>
