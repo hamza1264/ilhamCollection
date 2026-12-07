@@ -143,7 +143,6 @@ function ProductCard({ limit, searchTerm = "", filters, infiniteScroll = false }
 
               <div className="product-info">
                 <h3>{product.name}</h3>
-                <p className="product-description">{product.description}</p>
                 <div className="product-bottom">
                   <span className="product-price">Rs. {product.price}</span>
                   <span className="add-cart-btn">View Details</span>

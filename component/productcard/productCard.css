@@ -109,18 +109,6 @@
     overflow-wrap: anywhere;
 }
 
-.product-description {
-    margin: 0 0 14px;
-    font-size: 13px;
-    line-height: 1.5;
-    color: #666;
-
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
 /* Price + Button */
 
 .product-bottom {
@@ -178,12 +166,6 @@
     .product-info h3 {
         margin-bottom: 5px;
         font-size: 13px;
-    }
-
-    .product-description {
-        margin-bottom: 10px;
-        font-size: 11px;
-        line-height: 1.4;
     }
 
     .product-bottom {

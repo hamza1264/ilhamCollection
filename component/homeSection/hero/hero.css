@@ -1,4 +1,3 @@
-/* CSS Reset & General Setup */
 * {
     margin: 0;
     padding: 0;
@@ -11,120 +10,191 @@ body {
     color: #333333;
 }
 
-/* Hero Section */
 .hero-section {
     width: 100%;
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 20px clamp(14px, 3vw, 40px);
-    /* border: 2px solid black; */
+    max-width: none;
+    margin: 0;
+    padding: 20px 0;
 }
 
-.hero-container {
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #faf4f0;
+}
+
+.hero-carousel-window {
+    width: 100%;
+    aspect-ratio: 1728 / 608;
+    overflow: hidden;
+}
+
+.hero-slide-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 650ms ease;
+}
+
+.hero-slide {
+    position: relative;
+    flex: 0 0 33.333333%;
+    height: 100%;
+}
+
+.hero-slide-primary::before {
+    position: absolute;
+    top: 55%;
+    left: 7.3%;
+    z-index: 1;
+    width: 25%;
+    height: 10%;
+    background: linear-gradient(90deg, #f2e9e0, #f3eae1 32%, #f5ede2 68%, #f6ece2);
+    content: "";
+}
+
+.hero-slide img {
+    object-fit: cover;
+}
+
+.hero-banner-link {
+    position: absolute;
+    top: 88%;
+    z-index: 2;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    background-color: #FAF4F0;
-    border-radius: 12px;
-    padding: 20px 20px;
-    position: relative;
-    overflow: hidden;
-    /* border: 2px solid black; */
-}
-
-/* Content */
-.hero-content {
-    flex: 1;
-    max-width: 520px;
-    padding: 30px 20px;
-    margin: 0px 40px;
-    min-width: 0;
-    /* border: 2px solid black; */
-}
-
-.hero-title {
-    font-size: 42px;
-    font-weight: 600;
-    color: #222222;
-    line-height: 1.25;
-    margin-bottom: 20px;
-}
-
-.highlight-text {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-style: italic;
-    font-weight: 500;
-    color: #b8465e;
-}
-
-.hero-description {
-    font-size: 15px;
-    color: #666666;
-    line-height: 1.6;
-    margin-bottom: 30px;
-}
-
-/* Buttons */
-.hero-buttons {
-    display: flex;
-    gap: 15px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 6px;
-    font-size: 14px;
+    justify-content: center;
+    height: 7%;
+    border-radius: 4px;
+    font-size: clamp(8px, 0.7vw, 12px);
     font-weight: 500;
     text-decoration: none;
-    transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
-.btn-primary {
-    background-color: #b8465e;
+.hero-banner-link-shop {
+    left: 7.8%;
+    width: 11.6%;
     color: #ffffff;
+    background-color: #b8465e;
     border: 1px solid #b8465e;
 }
 
-.btn-primary:hover {
-    background-color: #a0394f;
-}
-
-.btn-secondary {
-    background-color: transparent;
+.hero-banner-link-custom {
+    left: 19.8%;
+    width: 12%;
     color: #b8465e;
+    background-color: rgba(253, 251, 248, 0.75);
     border: 1px solid #b8465e;
 }
 
-.btn-secondary:hover {
-    background-color: #b8465e;
-    color: #ffffff;
+.hero-banner-link:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
 }
 
-/* Image Styling */
-.hero-image-wrapper {
-    width: 750px;
-    max-width: 750px;
-    flex: 1.2;
-    min-width: 0;
+.hero-carousel-arrow,
+.hero-carousel-toggle {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    color: #542a31;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(84, 42, 49, 0.12);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-carousel-arrow:hover,
+.hero-carousel-toggle:hover {
+    background: #ffffff;
+    transform: scale(1.05);
+}
+
+.hero-carousel-arrow:focus-visible,
+.hero-carousel-toggle:focus-visible,
+.hero-carousel-dot:focus-visible {
+    outline: 3px solid #b8465e;
+    outline-offset: 3px;
+}
+
+.hero-carousel-arrow {
+    top: 50%;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.hero-carousel-arrow:hover {
+    transform: translateY(-50%) scale(1.05);
+}
+
+.hero-carousel-previous {
+    left: 16px;
+}
+
+.hero-carousel-next {
+    right: 16px;
+}
+
+.hero-carousel-controls {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    /* border: 2px solid black; */
+    justify-content: center;
+    min-height: 34px;
 }
 
-.hero-image {
+.hero-carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: rgba(43, 29, 29, 0.5);
+}
+
+.hero-carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-carousel-dot.is-active {
+    width: 22px;
     border-radius: 8px;
-    /* object-fit: cover; */
-    width: 100%;
-    height: auto;
-    max-width: 750px;
-    display: block;
-    /* border: 2px solid black; */
+    background: #ffffff;
 }
 
-/* Features Bar */
+.hero-carousel-toggle {
+    right: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+}
+
 .features-bar {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -183,30 +253,7 @@ body {
     line-height: 1.4;
 }
 
-/* Responsive Styles */
 @media (max-width: 900px) {
-    .hero-container {
-        flex-direction: column;
-        padding: 30px 20px;
-        text-align: center;
-    }
-
-    .hero-content {
-        max-width: 100%;
-        width: 100%;
-        margin: 0;
-        padding: 10px 0;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .hero-image-wrapper {
-        justify-content: center;
-        width: 100%;
-    }
-
     .features-bar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px 22px;
@@ -218,13 +265,39 @@ body {
 }
 
 @media (max-width: 500px) {
-    .hero-container {
-        gap: 24px;
-        padding: 24px 16px;
+    .hero-banner-link {
+        top: 88%;
+        height: 7%;
+        font-size: 9px;
     }
 
-    .hero-title {
-        font-size: clamp(30px, 9vw, 38px);
+    .hero-banner-link-shop {
+        left: 7%;
+        width: 23%;
+    }
+
+    .hero-banner-link-custom {
+        left: 32%;
+        width: 26%;
+    }
+
+    .hero-carousel-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    .hero-carousel-previous {
+        left: 8px;
+    }
+
+    .hero-carousel-next {
+        right: 8px;
+    }
+
+    .hero-carousel-controls {
+        right: 8px;
+        bottom: 8px;
+        left: 8px;
     }
 
     .features-bar {
@@ -237,13 +310,14 @@ body {
         height: 40px;
         flex-basis: 40px;
     }
+}
 
-    .hero-buttons {
-        flex-direction: column;
-    }
-
-    .btn {
-        width: 100%;
-        text-align: center;
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide-track,
+    .hero-carousel-dot,
+    .hero-carousel-arrow,
+    .hero-carousel-toggle,
+    .feature-icon {
+        transition: none;
     }
 }
