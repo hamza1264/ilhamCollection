@@ -7,15 +7,15 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 const banners = [
   {
-    src: "/hero-banner-01.jfif",
+    src: "/hero-banner-01.jpg",
     alt: "ILHAM Collection: wear your style, stitched your way",
   },
   {
-    src: "/hero-banner-02.jfif",
+    src: "/hero-banner-02.jpg",
     alt: "Model wearing a pink embroidered outfit from ILHAM Collection",
   },
   {
-    src: "/hero-banner-03.jfif",
+    src: "/hero-banner-03.jpg",
     alt: "Pink embroidered outfit and fabric from ILHAM Collection",
   },
 ];
