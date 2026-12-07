@@ -202,6 +202,13 @@ export async function GET(request) {
       }
     }
 
+    if (!user && mode !== "signup") {
+      clearOAuthCookies(cookieStore);
+      return Response.redirect(
+        getLoginUrl(appUrl, { google: "not_registered", mode: "signup" })
+      );
+    }
+
     if (!user) {
       try {
         const createdAt = new Date();

@@ -26,6 +26,8 @@ export default function AuthForm({
   const [notice, setNotice] = useState(
     googleError === "existing"
       ? "This email is already linked to a different Google account."
+      : googleError === "not_registered"
+        ? "No account was found. Please sign up to create your account."
       : googleError === "cancelled"
         ? "Google sign-in was cancelled."
         : googleError === "unavailable"

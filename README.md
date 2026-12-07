@@ -25,7 +25,8 @@ catalog requests seed the existing six products the first time the collection
 is used. Checkout stores orders with server-verified prices and shipping;
 customers can track an order using its number and the checkout phone number.
 Customer sign-up and login use Google OAuth and an HTTP-only session cookie.
-Registered accounts are stored in the `users` collection;
+Sessions expire after 24 hours and require signing in again. Registered
+accounts are stored in the `users` collection;
 unexpired, non-logged-out sessions are stored separately in `login_sessions`.
 Admin accounts can review store activity at `/admin`, manage all orders at
 `/admin/orders`, view registered accounts at `/admin/customers`, and see active

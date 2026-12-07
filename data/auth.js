@@ -4,7 +4,7 @@ import { errors, jwtVerify, SignJWT } from "jose";
 import { getDatabase } from "@/data/mongodb";
 
 export const SESSION_COOKIE_NAME = "unstage_session";
-const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
+const SESSION_MAX_AGE = 60 * 60 * 24;
 const globalForSessions = globalThis;
 
 export function isAuthConfigured() {
@@ -89,6 +89,7 @@ async function verifySessionToken(token) {
   try {
     const { payload } = await jwtVerify(token, getAuthSecret(), {
       algorithms: ["HS256"],
+      maxTokenAge: `${SESSION_MAX_AGE}s`,
     });
 
     if (
