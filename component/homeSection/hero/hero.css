@@ -106,49 +106,9 @@ body {
     outline-offset: 3px;
 }
 
-.hero-carousel-arrow,
-.hero-carousel-toggle {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    color: #542a31;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(84, 42, 49, 0.12);
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.hero-carousel-arrow:hover,
-.hero-carousel-toggle:hover {
-    background: #ffffff;
-    transform: scale(1.05);
-}
-
-.hero-carousel-arrow:focus-visible,
-.hero-carousel-toggle:focus-visible,
 .hero-carousel-dot:focus-visible {
     outline: 3px solid #b8465e;
     outline-offset: 3px;
-}
-
-.hero-carousel-arrow {
-    top: 50%;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    transform: translateY(-50%);
-}
-
-.hero-carousel-arrow:hover {
-    transform: translateY(-50%) scale(1.05);
-}
-
-.hero-carousel-previous {
-    left: 16px;
-}
-
-.hero-carousel-next {
-    right: 16px;
 }
 
 .hero-carousel-controls {
@@ -186,13 +146,6 @@ body {
     width: 22px;
     border-radius: 8px;
     background: #ffffff;
-}
-
-.hero-carousel-toggle {
-    right: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
 }
 
 .features-bar {
@@ -281,19 +234,6 @@ body {
         width: 26%;
     }
 
-    .hero-carousel-arrow {
-        width: 34px;
-        height: 34px;
-    }
-
-    .hero-carousel-previous {
-        left: 8px;
-    }
-
-    .hero-carousel-next {
-        right: 8px;
-    }
-
     .hero-carousel-controls {
         right: 8px;
         bottom: 8px;
@@ -315,8 +255,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .hero-slide-track,
     .hero-carousel-dot,
-    .hero-carousel-arrow,
-    .hero-carousel-toggle,
     .feature-icon {
         transition: none;
     }

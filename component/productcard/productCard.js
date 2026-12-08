@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Heart } from "lucide-react";
+import { addCartItem } from "@/data/cartStore";
 import {
   getServerWishlistSnapshot,
   getWishlistSnapshot,
@@ -113,6 +114,22 @@ function ProductCard({ limit, searchTerm = "", filters, infiniteScroll = false }
     saveWishlist(nextWishlist);
   };
 
+  const addProductToCart = (product) => {
+    const firstColor = product.colors?.[0];
+    addCartItem({
+      productId: String(product.id),
+      title: product.title ?? product.name,
+      price: product.price,
+      image: product.image,
+      size: product.sizes?.[0] ?? "M",
+      color:
+        typeof firstColor === "string"
+          ? firstColor
+          : firstColor?.name ?? "Default",
+      quantity: 1,
+    });
+  };
+
   if (displayedProducts.length === 0) {
     if (catalogError) {
       return <p className="no-products-found" role="alert">{catalogError}</p>;
@@ -135,35 +152,55 @@ function ProductCard({ limit, searchTerm = "", filters, infiniteScroll = false }
             <Link
               className="product-card-link"
               href={`/detailPage/${product.id}`}
-              aria-label={`View details for ${product.name}`}
+              aria-label={`View ${product.name}`}
             >
               <div className="product-image">
                 <img src={product.image} alt={product.name} />
               </div>
-
-              <div className="product-info">
-                <h3>{product.name}</h3>
-                <div className="product-bottom">
-                  <span className="product-price">Rs. {product.price}</span>
-                  <span className="add-cart-btn">View Details</span>
-                </div>
-              </div>
             </Link>
 
-            <button
-              type="button"
-              className={`product-wishlist-button ${isSaved ? "is-saved" : ""}`}
-              onClick={() => toggleWishlist(product)}
-              aria-label={isSaved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
-              aria-pressed={isSaved}
-            >
-              <Heart
-                size={18}
-                strokeWidth={1.8}
-                fill={isSaved ? "currentColor" : "none"}
-                aria-hidden="true"
-              />
-            </button>
+            <div className="product-info">
+              <Link
+                className="product-info-link"
+                href={`/detailPage/${product.id}`}
+              >
+                <h3>{product.name}</h3>
+              </Link>
+              <div className="product-price-row">
+                <span className="product-price">Rs. {product.price}</span>
+                <button
+                  type="button"
+                  className={`product-wishlist-button ${isSaved ? "is-saved" : ""}`}
+                  onClick={() => toggleWishlist(product)}
+                  aria-label={isSaved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+                  aria-pressed={isSaved}
+                >
+                  <Heart
+                    size={18}
+                    strokeWidth={1.8}
+                    fill={isSaved ? "currentColor" : "none"}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </div>
+
+            <div className="product-card-actions">
+              <Link
+                className="add-cart-btn product-details-btn"
+                href={`/detailPage/${product.id}`}
+              >
+                View Details
+              </Link>
+              <button
+                type="button"
+                className="add-cart-btn product-add-to-cart"
+                onClick={() => addProductToCart(product)}
+                aria-label={`Add ${product.name} to cart`}
+              >
+                Add to Cart
+              </button>
+            </div>
           </article>
         );
       })}

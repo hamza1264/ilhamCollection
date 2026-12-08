@@ -2,9 +2,10 @@
 
 import React, { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { ShoppingBag } from 'lucide-react';
-import { getCartSnapshot, saveCart } from '@/data/cartStore';
+import {
+  addCartItem,
+} from '@/data/cartStore';
 import {
   getServerWishlistSnapshot,
   getWishlistSnapshot,
@@ -14,7 +15,6 @@ import {
 import './Wishlist.css';
 
 export default function Wishlist() {
-  const router = useRouter();
   const [error, setError] = useState('');
   const wishlistItems = JSON.parse(
     useSyncExternalStore(
@@ -50,27 +50,12 @@ export default function Wishlist() {
         color: product.colors[0]?.name,
         quantity: 1,
       };
-      const currentCart = JSON.parse(getCartSnapshot());
-      const existingItem = currentCart.find(
-        (cartEntry) =>
-          String(cartEntry.productId) === cartItem.productId &&
-          cartEntry.size === cartItem.size &&
-          cartEntry.color === cartItem.color
-      );
-
-      if (existingItem) {
-        existingItem.quantity += cartItem.quantity;
-      } else {
-        currentCart.push(cartItem);
-      }
-
-      saveCart(currentCart);
+      addCartItem(cartItem);
       saveWishlist(
         wishlistItems.filter(
           (wishlistItem) => String(wishlistItem.id) !== String(item.id)
         )
       );
-      router.push('/cart');
     } catch (requestError) {
       setError(requestError.message || 'Could not move this product to your cart.');
     }

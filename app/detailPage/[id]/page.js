@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FaWhatsapp } from 'react-icons/fa';
-import { getCartSnapshot, saveCart } from '@/data/cartStore';
+import { addCartItem } from '@/data/cartStore';
 import '@/component/detailPageSection/detailpage/detailpage.css';
 
 export default function Page({ params }) {
@@ -68,22 +68,7 @@ export default function Page({ params }) {
       color: selectedColor,
       quantity,
     };
-    const currentCart = JSON.parse(getCartSnapshot());
-    const existingItem = currentCart.find(
-      (item) =>
-        String(item.productId) === cartItem.productId &&
-        item.size === cartItem.size &&
-        item.color === cartItem.color
-    );
-
-    if (existingItem) {
-      existingItem.quantity += quantity;
-    } else {
-      currentCart.push(cartItem);
-    }
-
-    saveCart(currentCart);
-    router.push('/cart');
+    addCartItem(cartItem);
   };
 
   const handleBuyNow = () => {

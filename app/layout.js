@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/component/navbar/navbar";
+import CartDrawer from "@/component/cart/CartDrawer";
 import Footer from "@/component/footer/footer";
 import WhatsAppButton from "@/component/whatsappButton/WhatsAppButton";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}
+        <CartDrawer />
         <Footer />
         <WhatsAppButton />
       </body>

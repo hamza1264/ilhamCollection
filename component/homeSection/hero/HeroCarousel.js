@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 const banners = [
   {
@@ -22,15 +21,9 @@ const banners = [
 
 export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    if (
-      isPaused ||
-      isHovered ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
@@ -39,21 +32,13 @@ export default function HeroCarousel() {
     }, 5000);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, isHovered]);
-
-  const showSlide = (offset) => {
-    setActiveSlide(
-      (current) => (current + offset + banners.length) % banners.length
-    );
-  };
+  }, []);
 
   return (
     <section
       className="hero-carousel"
       aria-label="Featured collections"
       aria-roledescription="carousel"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
     >
       <div className="hero-carousel-window">
         <div
@@ -98,23 +83,6 @@ export default function HeroCarousel() {
         </div>
       </div>
 
-      <button
-        className="hero-carousel-arrow hero-carousel-previous"
-        type="button"
-        aria-label="Previous banner"
-        onClick={() => showSlide(-1)}
-      >
-        <ChevronLeft size={22} aria-hidden="true" />
-      </button>
-      <button
-        className="hero-carousel-arrow hero-carousel-next"
-        type="button"
-        aria-label="Next banner"
-        onClick={() => showSlide(1)}
-      >
-        <ChevronRight size={22} aria-hidden="true" />
-      </button>
-
       <div className="hero-carousel-controls">
         <div className="hero-carousel-dots" aria-label="Choose a banner">
           {banners.map((banner, index) => (
@@ -128,20 +96,6 @@ export default function HeroCarousel() {
             />
           ))}
         </div>
-        <button
-          className="hero-carousel-toggle"
-          type="button"
-          aria-label={
-            isPaused ? "Resume automatic banner rotation" : "Pause banner rotation"
-          }
-          onClick={() => setIsPaused((paused) => !paused)}
-        >
-          {isPaused ? (
-            <Play size={16} aria-hidden="true" />
-          ) : (
-            <Pause size={16} aria-hidden="true" />
-          )}
-        </button>
       </div>
     </section>
   );

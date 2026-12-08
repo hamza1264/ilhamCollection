@@ -13,7 +13,12 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { getCartSnapshot, getServerCartSnapshot, subscribeToCart, } from "@/data/cartStore";
+import {
+  getCartSnapshot,
+  getServerCartSnapshot,
+  openCartDrawer,
+  subscribeToCart,
+} from "@/data/cartStore";
 import {
   getServerWishlistSnapshot, getWishlistSnapshot, subscribeToWishlist,
 } from "@/data/wishlistStore";
@@ -105,14 +110,15 @@ function Navbar() {
             <span className="nav-count">{wishlist.length}</span>
           </Link>
 
-          <Link
-            href="/cart"
+          <button
+            type="button"
             className="nav-icon nav-icon-with-count"
             aria-label={`Cart, ${cartCount} items`}
+            onClick={openCartDrawer}
           >
             <ShoppingCart />
             <span className="nav-count">{cartCount}</span>
-          </Link>
+          </button>
 
         </div>
 
